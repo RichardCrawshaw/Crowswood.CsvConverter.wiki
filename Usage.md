@@ -5,11 +5,30 @@ required `Options` then call either `Deserialize(text)` or
 * `stream` is a `Stream` that contains the serialized data.
 * `values` is an `IEnumerable<T>` of the data that is to be serialized.
 
-Example
+# Options
+
+Control the behaviour of the converter. If in doubt simply use `Options.None`, 
+this provides a useful default.
+
+Options allow control over Properties and Values prefixes and the set of Comment
+prefixes. They also allow the definition of the data types that are to be 
+converted, this includes changing the name of the data-type, and or the name of 
+any property.
+
+## Example
+
 ```
-    var options = Options.None;
-    var converter = new Converter(options);
-    var values = converter.Deserialize<Foo>(text);
-    
-    var serializedText = converter.Serialize<Foo>(values);
+Properties,Bas,Identity,FullName
+Values,Bas,1,"Fred"
+Values,Bas,2,"Bert"
+```
+
+Can be used to create instances of the same `Foo` object as above when using 
+these `Options`:
+```
+var options =
+    new Options()
+        .ForType<Foo>("Bas")
+        .ForMember<Foo>(foo => foo.Id, "Identity")
+        .ForMember<Foo>(foo => foo.Name, "FullName");
 ```

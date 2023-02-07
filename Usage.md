@@ -17,18 +17,28 @@ any property.
 
 ## Example
 
+If there is a `Foo` class:
+```
+public class Foo
+{
+    public int Id { get; set; }
+    public string? Name { get; set; }
+}
+```
+Then the following CSV data
 ```
 Properties,Bas,Identity,FullName
 Values,Bas,1,"Fred"
 Values,Bas,2,"Bert"
 ```
-
-Can be used to create instances of the same `Foo` object as above when using 
-these `Options`:
+can be used to create instances of `Foo` object as above when using these `Options`:
 ```
 var options =
     new Options()
-        .ForType<Foo>("Bas")
-        .ForMember<Foo>(foo => foo.Id, "Identity")
-        .ForMember<Foo>(foo => foo.Name, "FullName");
+        .ForType<Foo>("Bas") // Specifies to create a Foo when the 'Bas' prefix is found.
+        .ForMember<Foo>(foo => foo.Id, "Identity") // Specifies to populate the Id property of the foo with the value of the 'Identity' field.
+        .ForMember<Foo>(foo => foo.Name, "FullName"); // Specifies to populate the Name property with the value of the 'FullName' field.
+
+var converter = new Converter(options);
+var data = converter.Deserialize<Foo>(text);
 ```

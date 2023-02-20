@@ -3,10 +3,6 @@ There are some areas of additional functionality that are desired. Some have alr
 # Waiting to be Implemented
 
 The following future enhancements are either currently being actively considered or are under development:
-
-## Referencing records of other data
-
-For those entity objects that form a data hierarchy as generally seen in relational databases by linking to the Primary Key column of the reference data. A textual value would be supplied, which would then be looked up in the values of the reference data and the Primary Key of that record would be used instead. Configuration of which property to look up and which to return would be needed.
     
 ## Adding conversions of data-type names
 
@@ -37,3 +33,7 @@ Add support for configuration data in the CSV data itself. This gives the data m
 ## ~~Adding support for dynamic types~~
     
 ~~This will be useful for data transformation such as when processing through a T4 template where the data is simply written out as text without any need for entity types. It would remove the need to have classes defined for each data-type.~~
+
+## ~~Referencing records of other data~~
+
+~~For those entity objects that form a data hierarchy as generally seen in relational databases by linking to the Primary Key column of the reference data. A textual value would be supplied, which would then be looked up in the values of the reference data and the Primary Key of that record would be used instead. Configuration of which property to look up and which to return would be needed.~~

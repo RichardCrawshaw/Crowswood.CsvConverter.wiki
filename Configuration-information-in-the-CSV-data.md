@@ -19,4 +19,14 @@ There are existing settings for *Property Prefix* and *Value Prefix*, that have 
 It makes sense for these to be migrated to being able to be defined in the configuration data, and to have both global and typed scopes.
 If neither are specified then the current defaults, or the values defined by `Options`, should be used.
 
+# Data Structure
 
+Configuration data should follow the same format as other data.
+```
+GlobalConfig,<name>,<value>
+TypeConfig,<data-type>,<name>,<value>
+```
+The only difference is that `GlobalConfig` does not have a *data-type* field.
+
+I can see no mechanism of allowing user configuration of the prefix for `GlobalConfig`, and no benefit of allowing user configuration of the prefix for `TypeConfig`.
+The only place that these could be configured is through `Options`, which isn't really user configuration.

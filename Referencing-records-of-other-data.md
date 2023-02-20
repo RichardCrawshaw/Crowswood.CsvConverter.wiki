@@ -1,16 +1,19 @@
-This is a brain-dump of what is needed to implement the referencing of records of other data.
-
 # Overview
 
-To be useful there needs to be two columns in the referenced data
+The referenced data needs two specific columns:
 - Name, that holds some textual values,
 - Id, that holds the Primary Key.
 
-Then the *referencing data* can specify the *reference data type* and the *value of the name* in its source data.
-But when the data is constructed it has the value of the corresponding Id applied to it.
+Currently these column names are fixed and cannot be configured to be different.
+
+This allows the *referencing data* to specify the *reference data type* and the *value of the name* in its source data.
+Then when the data is constructed it will contain the *value of the Id column* from the corresponding record of the *referenced data*.
 
 # Data Format
 
+`#`\<data-type-name\>`(`\<name-value\>`)`
+
+Example
 ```
 Properties,ReferenceData,Id,Name
 Values,ReferenceData,#,"Fred"
@@ -24,40 +27,26 @@ Values,OtherData,#,#ReferenceData("Fred"),"Beta"
 The `ReferenceData` entities will have an Id of 1 for the 'Fred' instance, and 2 for the 'Bert' instance.
 So the `OtherData` entities will have an Id of 1, ReferenceDataId of 2 for the 'Alpha' instance and Id 2, ReferenceId 1 for the 'Beta' instance.
 
-# Challenges
+# Details
 
-The deserialized data will need to be *virtualised* before the actual data is generated.
-There will need to be fields that hold the *source name value including the source data type* in the data before the final data is generated.
+Circular references are supported, as are self references.
+This means that 
+- *Data-type A* can reference *Data-type B*, and at the same time *Data-type B* can reference *Data-type A*.
+- any data-type can reference itself.
 
-The reason for this is that there is nothing stopping circular references: **Table-A** references **Table-B** which in turn references **Table-A**.
-Furthermore the circular reference could be as large as the total number of data-types in the CSV data.
+Without breaking the process.
 
-Detecting circular references can be tricky; then what to do when they have been detected? Tell the user *tough luck*?
-Far better to handle the situation.
+The reason for this is that the deserialization process is multi-step:
+1. Construct a set of type-less data objects.
+2. Resolve all references.
+3. If needed convert the type-less data objects to typed entities.
 
-## Current Deserialization Process
-
-The current process for typed objects is already a two step process:
-1. Deserialize the CSV data to a `Dictionary` of type-less objects.
-2. Convert the type-less objects into an `IEnumerable` of typed objects.
-
-## Changes Required
-
-Create the type-less objects as in step one, populating the referencing fields with the text from the CSV. 
-Then process all fields doing the necessary look up of the referenced data, and simply replace the original look up text with the result of doing the look up.
-This could be done as part of the conversion into typed objects, or as an intermediary step.
-It probably makes more sense to use an intermediary step, as this will keep the generation of typed and type-less data as similar as possible.
-
-## Proposed Process
-
-1. Deserialize the CSV data to a `Dictionary` of type-less objects.
-2. For all fields that look up data from other objects update them with the result of the look up.
-3. Convert the type-less objects into an `IEnumerable` of typed objects.
+However, this does mean that the referencing process does rely on string comparison.
+So it is a requirement that the value in the data and the value to look up must match exactly.
+So looking for `1.0`, where the value in the data is `1` won't match.
 
 # Configuration
 
-There would need to be configuration to specify for each referenced data type the names of the *Id* and *Name* fields.
-This could be defaulted in the initial implementation, and overridden via `Options`.
-It would also make sense to use both a *global configuration*, to define the common field names, and *type configuration*, for the exceptions.
-
-Defer this until *Configuration in the CSV data* is supported.
+To allow more useful functionality for situations where the columns aren't **Id** or **Name** there will need to be some configuration.
+This will be supported once the Configuration functionality has been added.
+It is intended that this will have defaults (Id and Name), which can be overridden via `Options`; together with both a *global configuration*, to define the common field names, and *type configuration*, for the exceptions.

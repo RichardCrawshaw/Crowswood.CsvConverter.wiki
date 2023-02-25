@@ -24,9 +24,13 @@ If neither are specified then the current defaults, or the values defined by `Op
 Configuration data should follow the same format as other data.
 ```
 GlobalConfig,<name>,<value>
-TypeConfig,<data-type>,<name>,<value>
+TypedConfig,<data-type>,<name>,<value>
 ```
+The prefixes `GlobalConfig` and `TypedConfig` are fixed value strings.
 The only difference is that `GlobalConfig` does not have a *data-type* field.
+The `data-type` value specifies which data-type the configuration applies to.
+The `name` value specifies the type of configuration object that is being defined; for example: *PropertyPrefix* or *ValuePrefix*.
+The `value` value specifies the value that the deserializer is to use.
 
-I can see no mechanism of allowing user configuration of the prefix for `GlobalConfig`, and no benefit of allowing user configuration of the prefix for `TypeConfig`.
+I can see no mechanism of allowing user configuration of the prefix for `GlobalConfig`, and no benefit of allowing user configuration of the prefix for `TypedConfig`.
 The only place that these could be configured is through `Options`, which isn't really user configuration.

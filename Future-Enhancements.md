@@ -16,10 +16,6 @@ Just appending 's' on the end is **not** sufficient: a `Matrix` entity and a `Ma
 
 This will enable one set of values to be specified in the CSV data, but a different set to be part of the deserialized data. This could be useful when generating output for T-SQL scripts where Enum values need to be included in the CSV data, but strings without the Enum type prefix included in the T-SQL script. This will need to be switchable from code depending on usage.
 
-## Configuration information in the CSV data
-
-Add support for configuration data in the CSV data itself. This gives the data maintainer direct control over how the data is handled. Such as being able to specify the initial value of Automatic Increment values, or which fields are used when referencing other data.
-
 # Completed
 
 ## ~~Adding Meta-Data to data-types~~
@@ -37,3 +33,7 @@ Add support for configuration data in the CSV data itself. This gives the data m
 ## ~~Referencing records of other data~~
 
 ~~For those entity objects that form a data hierarchy as generally seen in relational databases by linking to the Primary Key column of the reference data. A textual value would be supplied, which would then be looked up in the values of the reference data and the Primary Key of that record would be used instead. Configuration of which property to look up and which to return would be needed.~~
+
+## ~~Configuration information in the CSV data~~
+
+~~Add support for configuration data in the CSV data itself. This gives the data maintainer direct control over how the data is handled. Such as being able to specify the initial value of Automatic Increment values, or which fields are used when referencing other data.~~

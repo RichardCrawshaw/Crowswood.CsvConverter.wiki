@@ -3,19 +3,9 @@ There are some areas of additional functionality that are desired. Some have alr
 # Waiting to be Implemented
 
 The following future enhancements are either currently being actively considered or are under development:
-    
-## Adding conversions of data-type names
 
-This will be useful for T4 templates where a single data source is used to generate multiple different outputs and each output requires subtly different values from the same inputs, such as generating Entity Framework seed data vs T-SQL script where the table names are pluralised but the entity classes are singular.
+- There are no current or in progress enhancements.
     
-For example a `User` entity class, but a `Users` database table.
-    
-Just appending 's' on the end is **not** sufficient: a `Matrix` entity and a `Matrices` table, or `Child` entity and `Children` table, etc.
-    
-## Adding conversions of values
-
-This will enable one set of values to be specified in the CSV data, but a different set to be part of the deserialized data. This could be useful when generating output for T-SQL scripts where Enum values need to be included in the CSV data, but strings without the Enum type prefix included in the T-SQL script. This will need to be switchable from code depending on usage.
-
 # Completed
 
 ## ~~Adding Meta-Data to data-types~~
@@ -37,3 +27,15 @@ This will enable one set of values to be specified in the CSV data, but a differ
 ## ~~Configuration information in the CSV data~~
 
 ~~Add support for configuration data in the CSV data itself. This gives the data maintainer direct control over how the data is handled. Such as being able to specify the initial value of Automatic Increment values, or which fields are used when referencing other data.~~
+
+## ~~Adding conversions of data-type names~~
+
+~~This will be useful for T4 templates where a single data source is used to generate multiple different outputs and each output requires subtly different values from the same inputs, such as generating Entity Framework seed data vs T-SQL script where the table names are pluralised but the entity classes are singular.~~
+
+~~For example a `User` entity class, but a `Users` database table.~~
+
+~~Just appending 's' on the end is **not** sufficient: a `Matrix` entity and a `Matrices` table, or `Child` entity and `Children` table, etc.~~
+
+## ~~Adding conversions of values~~
+
+~~This will enable one set of values to be specified in the CSV data, but a different set to be part of the deserialized data. This could be useful when generating output for T-SQL scripts where Enum values need to be included in the CSV data, but strings without the Enum type prefix included in the T-SQL script. This will need to be switchable from code depending on usage.~~

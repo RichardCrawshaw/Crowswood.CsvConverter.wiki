@@ -7,49 +7,8 @@ The following future enhancements are either currently being actively considered
 ## Improvements to Serialization support
 
 Currently it isn't possible to serialize Configuration or Conversion data.
-Largely this is because I haven't decided on how to support that functionality.
-After some thought I'm considering a combined approach:
-1. An `OptionSerialization` object that provides a range methods that accept the data that is to be serialized and persisted.
-2. Additional Serialization methods that accept an `OptionSerialization` object that indicates the type of object and an object that contains the data that is to be serialized.
-
-    This mechanism can be extended to become fully fluent: a first method accepts no parameters, but returns an `ISerialization` instance, which in turn provides a range or methods that allow each of the data objects to be specified; then the final method completes the process and returns the serialization result as text.
-    This approach would also allow comments to be included, and for the user to control the order of the serialized data within the CSV file; including breaking up the objects of a single type into separate groups.
-    It would also allow future enhancements to be fully supported by the serialization process.
-```
-var text =
-    converter // A Converter instance.
-        .Serialize() // Returns an ISerialization object.
-            // The following methods also return an ISerialization object.
-        .SerializeConfiguration(globalConfiguration) // Dictionary<string, string>
-        .SerializeConfiguration<Foo>(fooConfiguration) // Dictionary<string, string>
-        .SerializeBlank() // Just adds a blank line, could take an int to define the number of blank lines.
-        .SerializeTypeConversion(typeConversion) // Dictionary<string, string>
-        .SerializeValueConversion(valueConversion) // Dictionary<string, string>
-        .SerializeBlank()
-        .SerializeComment(commentPrefix, "Comment text about Foo.") // commentPrefix is any of the supported prefixes
-        .SerializeMetadata<Foo>(fooMetadata)
-        .SerializeData<Foo>(fooData)
-            // The end of the methods that return an Iserialization object.
-        .Serialize(); // Returns a string containing the serialized text.
-```
-
-The `ISerialization` object will build a list of the data to be serialized, then process that list when its `Serialize()` method is called.
-
-The `ISerialization` methods don't have to be called using the fluent style:
-```
-var serialization = converter.Serialize();
-serialization.SerializeConfiguration(globalConfiguration);
-serialization.SerializeConfiguration<Foo>(fooConfiguration);
-serialization.SerializeBlank();
-serialization.SerializeTypeConversion(typeConversion);
-serialization.SerializeValueConversion(valueConversion);
-serialization.SerializeBlank();
-serialization.SerializeComment(commentPrefix, "Comment text about Foo.");
-serialization.SerializeMetadata<Foo>(fooMetadata);
-serialization.SerializeData<Foo>(fooData);
-
-var text = serialization.Serialize();
-```
+1. An `OptionSerialization` object that provides a range of methods that accept the data that is to be serialized and persisted.
+2. ~~Fluent serialization~~
     
 # Completed
 
@@ -84,3 +43,7 @@ var text = serialization.Serialize();
 ## ~~Adding conversions of values~~
 
 ~~This will enable one set of values to be specified in the CSV data, but a different set to be part of the deserialized data. This could be useful when generating output for T-SQL scripts where Enum values need to be included in the CSV data, but strings without the Enum type prefix included in the T-SQL script. This will need to be switchable from code depending on usage.~~
+
+## ~~Fluent Serialization~~
+
+~~A method that returns an object that provides fluent methods which take blocks of data and appropriate other parameters. Together with a method that causes the previously provided data to be serialized and returns the result as a string.~~

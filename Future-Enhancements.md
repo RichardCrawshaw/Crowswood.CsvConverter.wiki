@@ -4,11 +4,22 @@ There are some areas of additional functionality that are desired. Some have alr
 
 The following future enhancements are either currently being actively considered or are under development:
 
-## Improvements to Serialization support
+## Improvements to Deserialization support
 
-Currently it isn't possible to serialize Configuration or Conversion data.
-1. An `OptionSerialization` object that provides a range of methods that accept the data that is to be serialized and persisted.
-2. ~~Fluent serialization~~
+Fluent Deserialization, similar to the approach for *Fluent Serialization*.
+The advantage with this approach will be the ability to deserialize data objects that do not share a common base class.
+Example:
+```
+converter
+    .InitDeserialization(text)
+    .Deserialize<Foo>(out var fooData) // no metadata
+    .Deserialize<Bar>(out var barData, out var barMetadata); // with metadata
+```
+
+The `InitDeserialization(string)` method will read all the control blocks: Global and Typed Config, Type and Value Conversions, and handle all comments and blank lines.
+Each `Deserialize<T>(out IEnumerable<T>)` or `Deserialize<T>(out IEnumerable<T>, out IEnumerable<object>)` method will use the data from the control blocks to deserialize that particular data type, along with its metadata.
+Metadata that derives from `Attribute` will be attached to the type, while other metadata will be returned via the `out IEnumerable<object>` parameter, if supplied.
+Typeless metadata will be available via the `Metadata` property.
     
 # Completed
 
@@ -47,3 +58,7 @@ Currently it isn't possible to serialize Configuration or Conversion data.
 ## ~~Fluent Serialization~~
 
 ~~A method that returns an object that provides fluent methods which take blocks of data and appropriate other parameters. Together with a method that causes the previously provided data to be serialized and returns the result as a string.~~
+
+## ~~Serialization via Options~~
+
+~~Controlling the serialization via Options. This is very similar to the *Fluent Serialization*, except that it does not produce a serialized output; this is done by calling the `Serialize(data)` method.~~

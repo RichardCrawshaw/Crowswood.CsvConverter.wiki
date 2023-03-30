@@ -145,8 +145,67 @@ Adds a block of typeless data.
 
 Serializes the previously defined data and returns a string containing the result.
 
+## Serialization Controlled Through Options
 
+This is very similar to *Fluent Serialization* with the exception that it is configured through the `Options` object and that the final serialization is not done along with the configuration.
 
+Example:
+```
+var options =
+    new Options()
+        .ForMetadata<SomeMetadata>(metadataPrefix, propertyNames1, propertyNames2)
+        .ForType<Foo>()
+        .Serialize(serialize =>
+            serialize
+                .Comment("#", openingComment)
+                .BlankLine()
+                .Comment("#", globalConfigComment)
+                .GlobalConfig(globalConfiguration)
+                .BlankLine()
+                .Comment("#", typeConfigComment)
+                .TypeConfig<Foo>(fooTypeConfiguration)
+                .BlankLine()
+                .Comment("#", typeConversionComment)
+                .TypeConversion(typeConversion)
+                .BlankLine()
+                .Comment("#", valueConversionComment)
+                .ValueConversion(valueConversion)
+                .BlankLine()
+                .Comment("#", fooDataComment)
+                .TypedMetadata<SomeMetadata, Foo>(fooMetadata));
 
+var text = converter.Serialize<Foo>(fooData);
+```
+This will generate a serialized result similar to this, depending on the exact data:
+```
+# This is the Full Typed Test.
 
+# Here is the global configuration.
+GlobalConfig,ConversionTypePrefix,AAA
+GlobalConfig,ConversionValuePrefix,BBB
+GlobalConfig,PropertyPrefix,CCC
+GlobalConfig,ReferenceIdColumnName,DDD
+GlobalConfig,ReferenceNameColumnName,EEE
+GlobalConfig,ValuesPrefix,FFF
 
+# Here is the type configuration.
+TypedConfig,Foo,ConversionTypePrefix,aaa
+TypedConfig,Foo,ConversionValuePrefix,bbb
+TypedConfig,Foo,PropertyPrefix,ccc
+TypedConfig,Foo,ReferenceIdColumnName,ddd
+TypedConfig,Foo,ReferenceNameColumnName,eee
+TypedConfig,Foo,ValuesPrefix,fff
+
+# Here are some type conversions.
+ConversionTypePrefix,"Foo","Bar"
+
+# Here are some value conversions.
+ConversionValuePrefix,"Foo","Bar"
+
+# Here is the Foo data preceeded by some metadata.
+Metadata,Foo,"ABC",1
+Metadata,Foo,"XYZ",99
+Properties,Foo,Id,Name,Value
+Values,Foo,1,"Fred","East"
+Values,Foo,2,"Bert","West"
+```
